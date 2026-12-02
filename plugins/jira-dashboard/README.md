@@ -264,6 +264,16 @@ app:
 The Home plugin must be installed in the app for the widget to have a homepage
 attachment point.
 
+## Local development
+
+From the repository root, run `yarn workspace @axis-backstage/plugin-jira-dashboard start`
+to launch the standalone New Frontend System dev app at `http://localhost:3000`.
+Open a fixture component in the catalog and select **Jira Dashboard** to explore
+the multi-project, single-project, and Jira Cloud examples. To see the user
+issues demos, change the catalog **Kind** filter to **User**, open **Demo Jira
+User**, and select **Jira User Issues**. The project card and issue table demos
+are still available in the sidebar. No catalog or Jira backend is required.
+
 ## Layout
 
 The issue overview is located under the tab "Jira Dashboard" on the entity page. The overview displays information about the specific Jira project, and then renders one table for each type of issue view. In each view you can see the priority, assignee and status for that issue.

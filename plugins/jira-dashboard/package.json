@@ -39,7 +39,7 @@
   },
   "sideEffects": false,
   "scripts": {
-    "start": "backstage-cli package start",
+    "start": "backstage-cli package start --config dev/app-config.yaml",
     "build": "backstage-cli package build",
     "lint": "backstage-cli package lint",
     "test": "backstage-cli package test",
@@ -71,12 +71,15 @@
     "react-router-dom": "6.0.0-beta.0 || ^6.3.0"
   },
   "devDependencies": {
+    "@backstage/catalog-client": "^1.16.1",
     "@backstage/cli": "^0.36.5",
     "@backstage/core-app-api": "^1.20.4",
-    "@backstage/dev-utils": "^1.1.26",
+    "@backstage/frontend-dev-utils": "0.1.5",
     "@backstage/frontend-test-utils": "^0.6.3",
+    "@backstage/plugin-catalog": "^2.0.8",
     "@backstage/plugin-catalog-react": "^3.2.2",
     "@backstage/test-utils": "^1.7.21",
+    "@remixicon/react": "^4.6.0",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^7.0.0",
     "@testing-library/react": "^16.0.0",

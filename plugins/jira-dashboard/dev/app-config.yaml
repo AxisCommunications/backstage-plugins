@@ -1,0 +1,17 @@
+app:
+  title: Jira Dashboard
+  baseUrl: http://localhost:3000
+  extensions:
+    - app/routes:
+        config:
+          redirects:
+            - from: /
+              to: /catalog
+    - catalog-filter:catalog/list:
+        config:
+          initialFilter: all
+    - entity-content:jira-dashboard/entity
+    - entity-content:jira-dashboard/user-issues
+
+backend:
+  baseUrl: http://localhost:7007
