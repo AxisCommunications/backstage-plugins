@@ -11,6 +11,7 @@ import {
   SearchBar,
   SearchContextProvider,
 } from '@backstage/plugin-search-react';
+import { Link } from '@backstage/ui';
 
 import { JiraUserIssuesViewCard } from '@axis-backstage/plugin-jira-dashboard';
 
@@ -40,10 +41,15 @@ export const homePage = (
             </Grid>
             <Grid xs={12}>
               <JiraUserIssuesViewCard
-                bottomLinkProps={{
-                  link: 'https://our-jira-server/issues',
-                  title: 'Open in Jira',
-                }}
+                footerActions={
+                  <Link
+                    href="https://our-jira-server/issues"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open in Jira
+                  </Link>
+                }
               />
             </Grid>
           </Grid>

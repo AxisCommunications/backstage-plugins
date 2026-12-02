@@ -5,7 +5,6 @@
 ```ts
 import { ApiRef } from '@backstage/frontend-plugin-api';
 import { BackstagePlugin } from '@backstage/core-plugin-api';
-import { BottomLinkProps } from '@backstage/core-components';
 import { CSSProperties } from 'react';
 import type { DiscoveryApi } from '@backstage/core-plugin-api';
 import type { Entity } from '@backstage/catalog-model';
@@ -13,6 +12,7 @@ import type { FetchApi } from '@backstage/core-plugin-api';
 import { Issue } from '@axis-backstage/plugin-jira-dashboard-common';
 import { JiraResponse } from '@axis-backstage/plugin-jira-dashboard-common';
 import { JSX as JSX_2 } from 'react/jsx-runtime';
+import type { ReactNode } from 'react';
 import { RouteRef } from '@backstage/core-plugin-api';
 import { Table } from '@backstage/core-components';
 import { TableFilter } from '@backstage/core-components';
@@ -67,7 +67,7 @@ export const jiraDashboardPlugin: BackstagePlugin<
 export type JiraUserIssuesCardProps = {
   title?: string;
   maxResults?: number;
-  bottomLinkProps?: BottomLinkProps;
+  footerActions?: ReactNode;
   tableOptions?: TableOptions<Issue>;
   tableStyle?: TableComponentProps['style'];
   filterName?: string;

@@ -69,14 +69,20 @@ List of user issues on the homepage can be enabled by this code in your `app/src
 
 ```tsx
 import { JiraUserIssuesViewCard } from '@axis-backstage/plugin-jira-dashboard';
+import { Link } from '@backstage/ui';
 // ...
 
 <Grid item xs={12} md={6}>
   <JiraUserIssuesViewCard
-    bottomLinkProps={{
-      link: 'https://our-jira-server/issues',
-      title: 'Open in Jira',
-    }}
+    footerActions={
+      <Link
+        href="https://our-jira-server/issues"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open in Jira
+      </Link>
+    }
   />
 </Grid>;
 
@@ -87,14 +93,20 @@ Optionally, you can provide the `maxResults`, `tableOptions`, and `tableStyle` p
 
 ```tsx
 import { JiraUserIssuesViewCard } from '@axis-backstage/plugin-jira-dashboard';
+import { Link } from '@backstage/ui';
 // ...
 
 <Grid item xs={12} md={6}>
   <JiraUserIssuesViewCard
-    bottomLinkProps={{
-      link: 'https://our-jira-server/issues',
-      title: 'Open in Jira',
-    }}
+    footerActions={
+      <Link
+        href="https://our-jira-server/issues"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open in Jira
+      </Link>
+    }
     maxResults={30} // default is 15
     tableOptions={{
       toolbar: true, // default is false
@@ -117,14 +129,20 @@ You can also optionally supply a filterName property that corresponds to a filte
 
 ```tsx
 import { JiraUserIssuesViewCard } from '@axis-backstage/plugin-jira-dashboard';
+import { Link } from '@backstage/ui';
 // ...
 
 <Grid item xs={12} md={6}>
   <JiraUserIssuesViewCard
-    bottomLinkProps={{
-      link: 'https://our-jira-server/issues',
-      title: 'Open in Jira',
-    }}
+    footerActions={
+      <Link
+        href="https://our-jira-server/issues"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open in Jira
+      </Link>
+    }
     maxResults={30} // default is 15
     filterName="Unresolved"
   />
