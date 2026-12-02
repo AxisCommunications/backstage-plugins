@@ -137,3 +137,8 @@ app:
 ```
 
 The `StatuspageEntityCard` is automatically added to entity pages via the `entity-card:statuspage` extension. No additional wiring in `EntityPage.tsx` is needed. The entity annotation setup remains the same — see [Integration with the Catalog](#integration-with-the-catalog) above.
+
+## Development
+
+Run `yarn start` from the plugin directory and select **Statuspage** in the sidebar to open the [standalone dashboard](http://localhost:3000/statuspage). It uses mock components and groups and does not require a backend.
+To preview the **Service Status** entity card, open [Example Service](http://localhost:3000/catalog/default/component/example-service) in the dev catalog.
