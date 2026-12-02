@@ -26,8 +26,7 @@ type Props = {
   tableStyle?: TableComponentProps['style'];
   /**
    * CSS styles merged into the table component's style (after tableStyle).
-   * Only applied when filters are not shown; with filters the table is wrapped
-   * in an EntityInfoCard and this is ignored.
+   * With filters enabled, these styles apply to the table, not the card header.
    */
   style?: CSSProperties;
   showFilters?: TableFilter[] | boolean;
@@ -72,7 +71,12 @@ export const JiraTable = ({
     }
   }
   let title = (
-    <Text as="span" variant="title-x-small" weight="bold" data-testid="table-header">
+    <Text
+      as="span"
+      variant="title-x-small"
+      weight="bold"
+      data-testid="table-header"
+    >
       {`${capitalize(tableContent.name)} (${nbrOfIssues})`}
     </Text>
   );
@@ -124,7 +128,7 @@ export const JiraTable = ({
           }
           data={tableContent.issues || []}
           columns={tableColumns}
-          style={baseTableStyle}
+          style={{ ...baseTableStyle, ...style }}
         />
       </EntityInfoCard>
     );

@@ -15,6 +15,21 @@ describe('JiraTable', () => {
     expect(getByTestId('table-header')).toBeInTheDocument();
   });
 
+  it('applies style overrides to the table when filters are enabled', async () => {
+    const { getByRole } = await renderInTestApp(
+      <JiraTable
+        tableContent={mockedJiraDataResponse as JiraDataResponse}
+        showFilters
+        tableStyle={{ maxHeight: '300px' }}
+        style={{ maxHeight: '240px' }}
+      />,
+    );
+
+    expect(getByRole('table').closest('[style*="max-height"]')).toHaveStyle({
+      maxHeight: '240px',
+    });
+  });
+
   it('renders no content message when no issues passed', async () => {
     const emptyJiraDataResponse = {
       name: 'Open Issues',
