@@ -18,7 +18,7 @@ import {
   stringifyEntityRef,
   UserEntity,
 } from '@backstage/catalog-model';
-import { Flex, Text } from '@backstage/ui';
+import { Flex, Link, Text } from '@backstage/ui';
 import {
   Issue,
   JiraDataResponse,
@@ -187,13 +187,18 @@ const devUserIssuesContent = EntityContentBlueprint.make({
     filter: entity => entity.kind.toLowerCase() === 'user',
     loader: async () => (
       <>
-        <Section title="Card with deep-link footer (bottomLinkProps)">
+        <Section title="Card with footer action (footerActions)">
           <JiraUserIssuesCard
             title="My open issues"
-            bottomLinkProps={{
-              title: 'View all my issues in Jira',
-              link: 'https://jira.com/issues/?jql=assignee=currentUser()',
-            }}
+            footerActions={
+              <Link
+                href="https://jira.com/issues/?jql=assignee=currentUser()"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View all my issues in Jira
+              </Link>
+            }
           />
         </Section>
         <Section title="Card without footer">

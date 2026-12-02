@@ -1,6 +1,6 @@
-import { BottomLinkProps, TableOptions } from '@backstage/core-components';
-import { ButtonLink, type ButtonLinkProps } from '@backstage/ui';
+import { TableOptions } from '@backstage/core-components';
 import { EntityInfoCard } from '@backstage/plugin-catalog-react';
+import type { ReactNode } from 'react';
 
 import {
   JiraUserIssuesTable,
@@ -15,8 +15,7 @@ import { Issue } from '@axis-backstage/plugin-jira-dashboard-common';
 export type JiraUserIssuesCardProps = {
   title?: string;
   maxResults?: number;
-  // XXX: next breaking release — drop this core-components bridge for `footerActions?: ReactNode` (straight EntityInfoCard passthrough), which also removes the onClick cast and the _blank guesswork below
-  bottomLinkProps?: BottomLinkProps;
+  footerActions?: ReactNode;
   tableOptions?: TableOptions<Issue>;
   tableStyle?: TableComponentProps['style'];
   filterName?: string;
@@ -28,7 +27,7 @@ export type JiraUserIssuesCardProps = {
 export const JiraUserIssuesCard = ({
   title,
   maxResults,
-  bottomLinkProps,
+  footerActions,
   tableOptions = {
     toolbar: false,
     search: false,
@@ -43,24 +42,7 @@ export const JiraUserIssuesCard = ({
   filterName,
 }: JiraUserIssuesCardProps) => {
   return (
-    <EntityInfoCard
-      title={title}
-      footerActions={
-        bottomLinkProps && (
-          // XXX: hardcoded _blank breaks internal links — should BUI Link/ButtonLink detect external hrefs itself (as core-components Link does), or is core-components Link meant to be reimplemented on BUI?
-          <ButtonLink
-            variant="tertiary"
-            href={bottomLinkProps.link}
-            // cast: react-aria types the event against FocusableElement, BottomLinkProps against HTMLAnchorElement
-            onClick={bottomLinkProps.onClick as ButtonLinkProps['onClick']}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {bottomLinkProps.title}
-          </ButtonLink>
-        )
-      }
-    >
+    <EntityInfoCard title={title} footerActions={footerActions}>
       <JiraUserIssuesTable
         maxResults={maxResults}
         tableOptions={tableOptions}
