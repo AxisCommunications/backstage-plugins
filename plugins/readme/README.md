@@ -126,6 +126,7 @@ app:
 ## Layout
 
 The readme card is located in the overview page on the entity page. From the card header it is also possible to open a dialog displaying the full README.md.
+The card and dialog use Backstage UI. If your app does not already load its styles, import `@backstage/ui/css/styles.css` in the app entry point.
 
 ![readme-card](https://github.com/AxisCommunications/backstage-plugins/blob/main/plugins/readme/media/readme-card.png)
 
