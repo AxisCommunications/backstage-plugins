@@ -1,0 +1,14 @@
+app:
+  title: README
+  baseUrl: http://localhost:3000
+  extensions:
+    - app/routes:
+        config:
+          redirects:
+            - from: /
+              to: /catalog/default/component/backstage
+            - from: /readme
+              to: /catalog/default/component/backstage
+
+backend:
+  baseUrl: http://localhost:7007

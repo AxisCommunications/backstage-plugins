@@ -5,9 +5,8 @@ import {
   Progress,
   ResponseErrorPanel,
 } from '@backstage/core-components';
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
 import { ResponseError } from '@backstage/errors';
+import { Box, Text } from '@backstage/ui';
 import type { UseReadmeContentResult } from '../../hooks/useReadmeContent';
 
 export type ReadmeContentProps = UseReadmeContentResult;
@@ -25,11 +24,11 @@ export const ReadmeContent = ({
   if (error instanceof ResponseError) {
     if (error.statusCode === 404) {
       return (
-        <Box>
-          <Typography pb={2} variant="body2">
+        <Box pb="4">
+          <Text as="p" variant="body-small">
             No README.md file found at source location:{' '}
             {location && <strong>{location}</strong>}
-          </Typography>
+          </Text>
         </Box>
       );
     }

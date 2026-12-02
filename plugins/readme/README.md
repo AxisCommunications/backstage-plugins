@@ -126,10 +126,15 @@ app:
 ## Layout
 
 The readme card is located in the overview page on the entity page. From the card header it is also possible to open a dialog displaying the full README.md.
+The card and dialog use Backstage UI. If your app does not already load its styles, import `@backstage/ui/css/styles.css` in the app entry point.
 
 ![readme-card](https://github.com/AxisCommunications/backstage-plugins/blob/main/plugins/readme/media/readme-card.png)
 
 ![readme-dialog](https://github.com/AxisCommunications/backstage-plugins/blob/main/plugins/readme/media/readme-dialog.png)
+
+### Development
+
+Run `yarn start` from the plugin directory to preview the README card on the [sample catalog entity](http://localhost:3000/catalog/default/component/backstage). The standalone app uses mock Markdown and does not require a backend.
 
 ### Troubleshooting
 

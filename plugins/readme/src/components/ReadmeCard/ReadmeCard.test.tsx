@@ -69,14 +69,16 @@ describe('ReadmeCard', () => {
   });
 
   it('should open dialog on click', async () => {
-    const rendered = await renderInTestApp(
+    await renderInTestApp(
       <EntityProvider entity={mockedEntity}>
         <ApiProvider apis={apis}>
           <ReadmeCard />,
         </ApiProvider>
       </EntityProvider>,
     );
-    await userEvent.click(rendered.getByRole('button'));
-    expect(screen.getByTestId('content-dialog')).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Open full view' }),
+    );
+    expect(screen.getByRole('dialog', { name: 'README' })).toBeInTheDocument();
   });
 });
