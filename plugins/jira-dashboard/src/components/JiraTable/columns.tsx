@@ -120,7 +120,9 @@ export const columnStatus: TableColumn<Issue> = {
         target="_blank"
         rel="noopener noreferrer"
       >
-        <Badge size="small">{issue.fields?.status.name}</Badge>
+        <Badge size="medium" style={{ whiteSpace: 'nowrap' }}>
+          {issue.fields?.status.name}
+        </Badge>
       </Link>
     );
   },
