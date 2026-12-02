@@ -1,7 +1,7 @@
 import { renderInTestApp } from '@backstage/test-utils';
 import { JiraTable } from './JiraTable';
 import mockedJiraDataResponse from './mockedJiraDataResponse.json';
-import mockedProject from '../JiraProjectCard/mockedProject.json';
+import mockedProject from '../__fixtures__/mockedProject.json';
 import type { JiraDataResponse } from '@axis-backstage/plugin-jira-dashboard-common';
 
 describe('JiraTable', () => {
