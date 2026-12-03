@@ -68,7 +68,7 @@
   "devDependencies": {
     "@backstage/cli": "^0.36.5",
     "@backstage/dev-utils": "^1.1.26",
-    "@testing-library/jest-dom": "^7.0.0"
+    "@testing-library/jest-dom": "^8.0.0"
   },
   "files": [
     "dist"
