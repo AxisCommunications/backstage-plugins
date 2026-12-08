@@ -1,0 +1,15 @@
+app:
+  title: Statuspage
+  baseUrl: http://localhost:3000
+  extensions:
+    - app/routes:
+        config:
+          redirects:
+            - from: /
+              to: /statuspage
+    - page:statuspage:
+        config:
+          name: your-instance-name
+
+backend:
+  baseUrl: http://localhost:7007
