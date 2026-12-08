@@ -1,0 +1,14 @@
+app:
+  title: Vacation Calendar
+  baseUrl: http://localhost:3000
+  extensions:
+    - app/routes:
+        config:
+          redirects:
+            - from: /
+              to: /catalog/default/user/sophie/vacation-calendar
+            - from: /vacation-calender
+              to: /catalog/default/user/sophie/vacation-calendar
+
+backend:
+  baseUrl: http://localhost:7007
