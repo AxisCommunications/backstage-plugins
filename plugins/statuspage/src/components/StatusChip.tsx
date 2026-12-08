@@ -1,16 +1,13 @@
-import Chip from '@mui/material/Chip';
+import { Text } from '@backstage/ui';
 import type { ComponentStatus } from '@axis-backstage/plugin-statuspage-common';
+import styles from './Statuspage.module.css';
 
-/**
- * Maps statuspage component statuses to MUI colors.
- *
- */
-const statusColorMap: { [key in ComponentStatus]: string } = {
+const statusColorMap: Record<ComponentStatus, string> = {
   under_maintenance: 'info',
   operational: 'success',
   degraded_performance: 'warning',
   partial_outage: 'warning',
-  major_outage: 'error',
+  major_outage: 'danger',
 };
 
 type StatusChipProps = {
@@ -24,10 +21,11 @@ const formatStatusString = (status: string): string =>
     .join(' ');
 
 export const StatusChip = ({ status }: StatusChipProps) => (
-  <Chip
-    sx={{ margin: '0 8px' }}
-    size="small"
-    label={formatStatusString(status)}
-    color={statusColorMap[status] || ('default' as any)}
-  />
+  <Text
+    className={styles.status}
+    data-status={statusColorMap[status]}
+    variant="body-medium"
+  >
+    {formatStatusString(status)}
+  </Text>
 );
