@@ -1,13 +1,14 @@
-import IconButton from '@mui/material/IconButton';
-import Box from '@mui/material/Box';
-import FullscreenIcon from '@mui/icons-material/Fullscreen';
+import { InfoCard } from '@backstage/core-components';
+import type { InfoCardVariants } from '@backstage/core-components';
+import { ResponseError } from '@backstage/errors';
 import { EntityInfoCard } from '@backstage/plugin-catalog-react';
-import { InfoCard, InfoCardVariants } from '@backstage/core-components';
-import { ReadmeContent } from '../ReadmeContent';
-import { ReadmeDialog } from '../ReadmeDialog/ReadmeDialog';
+import { Box, ButtonIcon, Tooltip, TooltipTrigger } from '@backstage/ui';
+import { RiFullscreenLine } from '@remixicon/react';
+import type { ReactElement } from 'react';
 import { useFullViewParam } from '../../hooks/useFullViewParam';
 import { useReadmeContent } from '../../hooks/useReadmeContent';
-import { ResponseError } from '@backstage/errors';
+import { ReadmeContent } from '../ReadmeContent';
+import { ReadmeDialog } from '../ReadmeDialog/ReadmeDialog';
 
 /**
  * Props for the ReadmeCard component.
@@ -37,61 +38,57 @@ function isLegacyProps(
   return 'variant' in props;
 }
 
-function ReadmeCardLegacy(props: ReadmeCardLegacyProps) {
-  const {
-    variant = 'gridItem',
-    maxHeight: propMaxHeight,
-    hideIfNotFound,
-  } = props;
-  const [isFullViewOpen, setIsFullViewOpen] = useFullViewParam();
-  const readmeContent = useReadmeContent();
-
-  const maxHeight =
-    variant === 'fullHeight' ? 'none' : propMaxHeight ?? '235px';
-
-  if (
-    hideIfNotFound &&
-    readmeContent.error instanceof ResponseError &&
-    readmeContent.error.statusCode === 404
-  ) {
-    return null;
-  }
-
+function OpenFullViewButton({
+  onPress,
+}: {
+  onPress: () => void;
+}): ReactElement {
   return (
-    <>
-      <InfoCard
-        title="README"
-        variant={variant}
-        action={
-          variant !== 'fullHeight' ? (
-            <IconButton
-              onClick={() => setIsFullViewOpen(true)}
-              aria-label="Open full view"
-              title="Open full view"
-              size="large"
-            >
-              <FullscreenIcon />
-            </IconButton>
-          ) : undefined
-        }
-      >
-        <div style={{ overflow: 'auto' }}>
-          <Box maxHeight={maxHeight}>
-            <ReadmeContent {...readmeContent} />
-          </Box>
-        </div>
-      </InfoCard>
-
-      <ReadmeDialog
-        open={isFullViewOpen}
-        onClose={() => setIsFullViewOpen(false)}
-        {...readmeContent}
+    <TooltipTrigger>
+      <ButtonIcon
+        aria-label="Open full view"
+        size="medium"
+        variant="tertiary"
+        icon={<RiFullscreenLine size={24} aria-hidden="true" />}
+        onPress={onPress}
       />
-    </>
+      <Tooltip>Open full view</Tooltip>
+    </TooltipTrigger>
   );
 }
 
-function ReadmeCardNew(props: ReadmeCardProps) {
+function LegacyReadmeCardLayout({
+  variant = 'gridItem',
+  maxHeight,
+  action,
+  children,
+}: Pick<ReadmeCardLegacyProps, 'variant' | 'maxHeight'> & {
+  action: ReactElement;
+  children: ReactElement;
+}): ReactElement {
+  const fullHeight = variant === 'fullHeight';
+  const height = fullHeight ? 'none' : maxHeight ?? '235px';
+  const legacyMaxHeight =
+    typeof height === 'number' && height !== 0 && height <= 1
+      ? `${height * 100}%`
+      : height;
+
+  return (
+    <InfoCard
+      title="README"
+      variant={variant}
+      action={fullHeight ? undefined : action}
+    >
+      <div style={{ overflow: 'auto' }}>
+        <Box style={{ maxHeight: legacyMaxHeight }}>{children}</Box>
+      </div>
+    </InfoCard>
+  );
+}
+
+function ReadmeCardView(
+  props: ReadmeCardProps | ReadmeCardLegacyProps,
+): ReactElement | null {
   const { hideIfNotFound, maxHeight = '235px' } = props;
   const [isFullViewOpen, setIsFullViewOpen] = useFullViewParam();
   const readmeContent = useReadmeContent();
@@ -104,26 +101,26 @@ function ReadmeCardNew(props: ReadmeCardProps) {
     return null;
   }
 
+  const content = <ReadmeContent {...readmeContent} />;
+  const fullViewButton = (
+    <OpenFullViewButton onPress={() => setIsFullViewOpen(true)} />
+  );
+
   return (
     <>
-      <EntityInfoCard
-        title="README"
-        headerActions={
-          <IconButton
-            onClick={() => setIsFullViewOpen(true)}
-            aria-label="Open full view"
-            title="Open full view"
-            size="large"
-          >
-            <FullscreenIcon />
-          </IconButton>
-        }
-      >
-        <div style={{ overflow: 'auto', maxHeight }}>
-          <ReadmeContent {...readmeContent} />
-        </div>
-      </EntityInfoCard>
-
+      {isLegacyProps(props) ? (
+        <LegacyReadmeCardLayout
+          variant={props.variant}
+          maxHeight={props.maxHeight}
+          action={fullViewButton}
+        >
+          {content}
+        </LegacyReadmeCardLayout>
+      ) : (
+        <EntityInfoCard title="README" headerActions={fullViewButton}>
+          <div style={{ overflow: 'auto', maxHeight }}>{content}</div>
+        </EntityInfoCard>
+      )}
       <ReadmeDialog
         open={isFullViewOpen}
         onClose={() => setIsFullViewOpen(false)}
@@ -133,9 +130,6 @@ function ReadmeCardNew(props: ReadmeCardProps) {
   );
 }
 
-export const ReadmeCard = (props: ReadmeCardProps | ReadmeCardLegacyProps) => {
-  if (isLegacyProps(props)) {
-    return <ReadmeCardLegacy {...props} />;
-  }
-  return <ReadmeCardNew {...props} />;
-};
+export const ReadmeCard = (props: ReadmeCardProps | ReadmeCardLegacyProps) => (
+  <ReadmeCardView key={isLegacyProps(props) ? 'legacy' : 'new'} {...props} />
+);
