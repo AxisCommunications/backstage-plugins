@@ -19,6 +19,8 @@ on the `useEntity()`-hook, making it easy to integrate on the Home-page (or some
 
 You will **need** to also perform the installation instructions in [Statuspage Backend](https://github.com/AxisCommunications/backstage-plugins/blob/main/plugins/statuspage-backend) in order for this plugin to work.
 
+The plugin uses Backstage UI in both frontend systems and requires React 18 and React Router 6.30.2 or later in the 6.x series. If your app does not already load the Backstage UI stylesheet, add `@backstage/ui` to the app's dependencies and import `@backstage/ui/css/styles.css` once in the app entry point.
+
 ## Getting Started
 
 1. First, install the plugin into your app:

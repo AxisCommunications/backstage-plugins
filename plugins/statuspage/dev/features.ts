@@ -6,7 +6,7 @@ import {
 } from '@backstage/frontend-plugin-api';
 import catalogPlugin from '@backstage/plugin-catalog/alpha';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
-import MonitorHeartOutlinedIcon from '@mui/icons-material/MonitorHeartOutlined';
+import { RiHeartPulseLine } from '@remixicon/react';
 import { createElement } from 'react';
 import { z } from 'zod';
 import statuspagePlugin from '../src/alpha';
@@ -93,7 +93,7 @@ export const devFeatures = [
   devCatalogModule,
   statuspagePlugin.withOverrides({
     title: 'Statuspage',
-    icon: createElement(MonitorHeartOutlinedIcon, { fontSize: 'inherit' }),
+    icon: createElement(RiHeartPulseLine),
   }),
   devStatuspageModule,
 ];

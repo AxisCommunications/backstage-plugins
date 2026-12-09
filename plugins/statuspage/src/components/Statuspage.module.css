@@ -1,0 +1,50 @@
+@layer components {
+  .groupSummary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bui-space-2);
+  }
+
+  .status {
+    display: inline-block;
+    padding: var(--bui-space-2) var(--bui-space-3);
+    border-radius: var(--bui-radius-full);
+    background-color: var(--bui-bg-neutral-1);
+    color: var(--bui-fg-primary);
+  }
+
+  .status[data-status='info'] {
+    background-color: var(--bui-bg-info);
+    color: var(--bui-fg-info-on-bg);
+  }
+
+  .status[data-status='success'] {
+    background-color: var(--bui-bg-success);
+    color: var(--bui-fg-success-on-bg);
+  }
+
+  .status[data-status='warning'] {
+    background-color: var(--bui-bg-warning);
+    color: var(--bui-fg-warning-on-bg);
+  }
+
+  .status[data-status='danger'] {
+    background-color: var(--bui-bg-danger);
+    color: var(--bui-fg-danger-on-bg);
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .table td {
+    padding: var(--bui-space-2);
+    border-bottom: 1px solid var(--bui-border-1);
+  }
+
+  .table td:last-child {
+    text-align: end;
+  }
+}

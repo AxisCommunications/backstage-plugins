@@ -1,34 +1,41 @@
-import { Table, TableColumn } from '@backstage/core-components';
+import { Text, VisuallyHidden } from '@backstage/ui';
 import type { Component } from '@axis-backstage/plugin-statuspage-common';
 import { StatusChip } from './StatusChip';
+import styles from './Statuspage.module.css';
 
 export type ComponentsTableProps = {
   components: Component[];
 };
 
 export const ComponentsTable = ({ components }: ComponentsTableProps) => {
-  // Columns definition
-  const columns: TableColumn[] = [
-    { title: 'System', field: 'name', id: 'id' },
-    {
-      title: 'Status',
-      field: 'status',
-      render: (rowData: any) => <StatusChip status={rowData.status} />,
-      align: 'right',
-    },
-  ];
+  if (!components.length) {
+    return <Text color="secondary">No records to display</Text>;
+  }
 
   return (
-    <Table
-      options={{
-        search: false,
-        paging: false,
-        header: false,
-        padding: 'dense',
-        toolbar: false,
-      }}
-      columns={columns}
-      data={components.map(({ name, status, id }) => ({ name, status, id }))}
-    />
+    <table className={styles.table}>
+      <thead>
+        <tr>
+          <th scope="col">
+            <VisuallyHidden>System</VisuallyHidden>
+          </th>
+          <th scope="col">
+            <VisuallyHidden>Status</VisuallyHidden>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {components.map(({ id, name, status }) => (
+          <tr key={id}>
+            <td>
+              <Text>{name}</Text>
+            </td>
+            <td>
+              <StatusChip status={status} />
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 };
