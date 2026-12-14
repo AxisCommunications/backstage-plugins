@@ -1,4 +1,4 @@
-import Stack from '@mui/material/Stack';
+import { Flex } from '@backstage/ui';
 import { ComponentGroupCard } from './ComponentGroupCard';
 import type {
   Component,
@@ -17,7 +17,7 @@ export const ComponentGroupsList = ({
   expanded,
 }: ComponentGroupListProps) => {
   return (
-    <Stack paddingTop="10px">
+    <Flex direction="column" gap="2">
       {componentGroups.map(componentGroup => (
         <ComponentGroupCard
           key={componentGroup.id}
@@ -26,6 +26,6 @@ export const ComponentGroupsList = ({
           expanded={expanded}
         />
       ))}
-    </Stack>
+    </Flex>
   );
 };

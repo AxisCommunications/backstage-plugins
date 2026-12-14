@@ -1,12 +1,9 @@
-import {
-  InfoCard,
-  Progress,
-  ResponseErrorPanel,
-} from '@backstage/core-components';
-import { ComponentGroupsList } from './ComponentGroupsList';
-import IconButton from '@mui/material/IconButton';
-import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import { ResponseErrorPanel } from '@backstage/core-components';
+import { Container, Header, Skeleton } from '@backstage/ui';
+import type { JSX } from 'react';
 import { useComponents } from '../hooks/useComponents';
+import { ComponentGroupsList } from './ComponentGroupsList';
+import { StatuspageLink } from './StatuspageLink';
 
 /**
  * StatuspageComponent props.
@@ -17,6 +14,32 @@ export type StatuspageProps = {
   name: string;
 };
 
+function renderStatuspageContent({
+  loading,
+  error,
+  value,
+}: ReturnType<typeof useComponents>): JSX.Element {
+  if (loading) {
+    return (
+      <Skeleton
+        role="status"
+        aria-label="Loading service status"
+        width="100%"
+        height={4}
+      />
+    );
+  }
+  if (error) {
+    return <ResponseErrorPanel error={error} />;
+  }
+  return (
+    <ComponentGroupsList
+      components={value?.components ?? []}
+      componentGroups={value?.componentGroups ?? []}
+    />
+  );
+}
+
 /**
  * Visualizes a full statuspage.
  *
@@ -24,33 +47,16 @@ export type StatuspageProps = {
  * @public
  */
 export const StatuspageComponent = ({ name }: StatuspageProps) => {
-  const { loading, error, value } = useComponents(name);
-
-  if (loading) {
-    return <Progress />;
-  }
-  if (error) {
-    return <ResponseErrorPanel error={error} />;
-  }
-
-  const linkAction = value?.url && (
-    <IconButton
-      aria-label="Go to our statuspage"
-      role="button"
-      title="Go to statuspage(.io)"
-      href={value?.url}
-      target="_blank"
-    >
-      <OpenInNewIcon />
-    </IconButton>
-  );
+  const statuspage = useComponents(name);
+  const url = statuspage.value?.url;
 
   return (
-    <InfoCard title="Status of our services" action={linkAction}>
-      <ComponentGroupsList
-        components={value?.components || []}
-        componentGroups={value?.componentGroups || []}
+    <>
+      <Header
+        title="Status of our services"
+        customActions={url ? <StatuspageLink url={url} /> : null}
       />
-    </InfoCard>
+      <Container>{renderStatuspageContent(statuspage)}</Container>
+    </>
   );
 };
