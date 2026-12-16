@@ -1,8 +1,6 @@
-import {
-  BottomLinkProps,
-  InfoCard,
-  TableOptions,
-} from '@backstage/core-components';
+import { TableOptions } from '@backstage/core-components';
+import { EntityInfoCard } from '@backstage/plugin-catalog-react';
+import type { ReactNode } from 'react';
 
 import {
   JiraUserIssuesTable,
@@ -17,7 +15,7 @@ import { Issue } from '@axis-backstage/plugin-jira-dashboard-common';
 export type JiraUserIssuesCardProps = {
   title?: string;
   maxResults?: number;
-  bottomLinkProps?: BottomLinkProps;
+  footerActions?: ReactNode;
   tableOptions?: TableOptions<Issue>;
   tableStyle?: TableComponentProps['style'];
   filterName?: string;
@@ -29,7 +27,7 @@ export type JiraUserIssuesCardProps = {
 export const JiraUserIssuesCard = ({
   title,
   maxResults,
-  bottomLinkProps,
+  footerActions,
   tableOptions = {
     toolbar: false,
     search: false,
@@ -44,13 +42,13 @@ export const JiraUserIssuesCard = ({
   filterName,
 }: JiraUserIssuesCardProps) => {
   return (
-    <InfoCard title={title} variant="fullHeight" deepLink={bottomLinkProps}>
+    <EntityInfoCard title={title} footerActions={footerActions}>
       <JiraUserIssuesTable
         maxResults={maxResults}
         tableOptions={tableOptions}
         tableStyle={tableStyle}
         filterName={filterName}
       />
-    </InfoCard>
+    </EntityInfoCard>
   );
 };

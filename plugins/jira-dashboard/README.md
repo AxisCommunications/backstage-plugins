@@ -69,14 +69,20 @@ List of user issues on the homepage can be enabled by this code in your `app/src
 
 ```tsx
 import { JiraUserIssuesViewCard } from '@axis-backstage/plugin-jira-dashboard';
+import { Link } from '@backstage/ui';
 // ...
 
 <Grid item xs={12} md={6}>
   <JiraUserIssuesViewCard
-    bottomLinkProps={{
-      link: 'https://our-jira-server/issues',
-      title: 'Open in Jira',
-    }}
+    footerActions={
+      <Link
+        href="https://our-jira-server/issues"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open in Jira
+      </Link>
+    }
   />
 </Grid>;
 
@@ -87,14 +93,20 @@ Optionally, you can provide the `maxResults`, `tableOptions`, and `tableStyle` p
 
 ```tsx
 import { JiraUserIssuesViewCard } from '@axis-backstage/plugin-jira-dashboard';
+import { Link } from '@backstage/ui';
 // ...
 
 <Grid item xs={12} md={6}>
   <JiraUserIssuesViewCard
-    bottomLinkProps={{
-      link: 'https://our-jira-server/issues',
-      title: 'Open in Jira',
-    }}
+    footerActions={
+      <Link
+        href="https://our-jira-server/issues"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open in Jira
+      </Link>
+    }
     maxResults={30} // default is 15
     tableOptions={{
       toolbar: true, // default is false
@@ -117,14 +129,20 @@ You can also optionally supply a filterName property that corresponds to a filte
 
 ```tsx
 import { JiraUserIssuesViewCard } from '@axis-backstage/plugin-jira-dashboard';
+import { Link } from '@backstage/ui';
 // ...
 
 <Grid item xs={12} md={6}>
   <JiraUserIssuesViewCard
-    bottomLinkProps={{
-      link: 'https://our-jira-server/issues',
-      title: 'Open in Jira',
-    }}
+    footerActions={
+      <Link
+        href="https://our-jira-server/issues"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open in Jira
+      </Link>
+    }
     maxResults={30} // default is 15
     filterName="Unresolved"
   />
@@ -263,6 +281,16 @@ app:
 
 The Home plugin must be installed in the app for the widget to have a homepage
 attachment point.
+
+## Local development
+
+From the repository root, run `yarn workspace @axis-backstage/plugin-jira-dashboard start`
+to launch the standalone New Frontend System dev app at `http://localhost:3000`.
+Open a fixture component in the catalog and select **Jira Dashboard** to explore
+the multi-project, single-project, and Jira Cloud examples. To see the user
+issues demos, change the catalog **Kind** filter to **User**, open **Demo Jira
+User**, and select **Jira User Issues**. The project card and issue table demos
+are still available in the sidebar. No catalog or Jira backend is required.
 
 ## Layout
 

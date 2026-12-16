@@ -1,7 +1,7 @@
 import { renderInTestApp } from '@backstage/test-utils';
 import { JiraTable } from './JiraTable';
 import mockedJiraDataResponse from './mockedJiraDataResponse.json';
-import mockedProject from '../JiraProjectCard/mockedProject.json';
+import mockedProject from '../__fixtures__/mockedProject.json';
 import type { JiraDataResponse } from '@axis-backstage/plugin-jira-dashboard-common';
 
 describe('JiraTable', () => {
@@ -13,6 +13,21 @@ describe('JiraTable', () => {
       />,
     );
     expect(getByTestId('table-header')).toBeInTheDocument();
+  });
+
+  it('applies style overrides to the table when filters are enabled', async () => {
+    const { getByRole } = await renderInTestApp(
+      <JiraTable
+        tableContent={mockedJiraDataResponse as JiraDataResponse}
+        showFilters
+        tableStyle={{ maxHeight: '300px' }}
+        style={{ maxHeight: '240px' }}
+      />,
+    );
+
+    expect(getByRole('table').closest('[style*="max-height"]')).toHaveStyle({
+      maxHeight: '240px',
+    });
   });
 
   it('renders no content message when no issues passed', async () => {
