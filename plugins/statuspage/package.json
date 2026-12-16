@@ -58,7 +58,7 @@
     "@backstage/frontend-plugin-api": "^0.18.0",
     "@backstage/plugin-catalog-react": "^3.2.2",
     "@backstage/ui": "^0.17.1",
-    "@remixicon/react": ">=4.6.0 <4.9.0",
+    "@remixicon/react": ">=4.6.0 <4.10.0",
     "react-use": "^17.2.4",
     "zod": "^4.3.6"
   },
