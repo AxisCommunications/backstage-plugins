@@ -1,5 +1,16 @@
 # @axis-backstage/plugin-jira-dashboard
 
+## 3.0.0
+
+### Major Changes
+
+- ef59dd9: **Breaking:** Replace the deprecated `bottomLinkProps` prop on `JiraUserIssuesCard` with `footerActions`, allowing consumers to provide Backstage UI footer content directly.
+- ef59dd9: Migrate Jira Dashboard to Backstage UI. Cards, tabs, links, now use Backstage UI components.
+  
+  The migration removes the `@mui/material` and `@mui/styles` direct dependencies, but keeping using MUI tables.
+  
+  **Breaking:** Consumers must install and configure `@backstage/ui`.
+
 ## 2.4.1
 
 ### Patch Changes
