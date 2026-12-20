@@ -51,6 +51,13 @@ export interface Config {
         }[];
 
         /**
+         * Optional status name used for the incoming issues filter.
+         * Defaults to "New". The incoming-issues-status entity annotation
+         * takes precedence over this value.
+         */
+        incomingIssuesStatus?: string;
+
+        /**
          * Whether to use Jira API v3. Defaults to false for backward compatibility.
          */
         useApiV3?: boolean;
@@ -113,6 +120,13 @@ export interface Config {
             query: string;
             shortName: string;
           }[];
+
+          /**
+           * Optional status name used for the incoming issues filter.
+           * Defaults to "New". The incoming-issues-status entity annotation
+           * takes precedence over this value.
+           */
+          incomingIssuesStatus?: string;
 
           /**
            * Whether to use Jira API v3. Defaults to false for backward compatibility.

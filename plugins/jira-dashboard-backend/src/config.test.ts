@@ -251,4 +251,43 @@ describe('config', () => {
     const thirdInstance = jiraConfig.getInstance('third');
     expect(thirdInstance.cacheTtl).toBe(3_600_000); // 1 hour (default)
   });
+
+  it('should handle incomingIssuesStatus in single and multi-instance config', () => {
+    const single = JiraConfig.fromConfig(
+      mockServices.rootConfig({
+        data: {
+          jiraDashboard: {
+            baseUrl: 'http://jira.com',
+            token: 'token',
+            incomingIssuesStatus: 'Open',
+          },
+        },
+      }),
+    ).getInstance();
+    expect(single.incomingIssuesStatus).toBe('Open');
+
+    const multi = JiraConfig.fromConfig(
+      mockServices.rootConfig({
+        data: {
+          jiraDashboard: {
+            instances: [
+              {
+                name: 'default',
+                baseUrl: 'http://jira.com',
+                token: 'token',
+                incomingIssuesStatus: 'Open',
+              },
+              {
+                name: 'other',
+                baseUrl: 'http://jira2.com',
+                token: 'token2',
+              },
+            ],
+          },
+        },
+      }),
+    );
+    expect(multi.getInstance().incomingIssuesStatus).toBe('Open');
+    expect(multi.getInstance('other').incomingIssuesStatus).toBeUndefined();
+  });
 });

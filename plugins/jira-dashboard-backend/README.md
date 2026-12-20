@@ -29,6 +29,7 @@ jiraDashboard:
   headers: {} # Optional
   userEmailSuffix: ${JIRA_EMAIL_SUFFIX} # Optional
   annotationPrefix: ${JIRA_ANNOTATION_PREFIX} # Optional
+  incomingIssuesStatus: Open # Optional, defaults to New
 ```
 
 #### Configuration Details:
@@ -39,6 +40,7 @@ jiraDashboard:
 - `JIRA_API_URL`: Optional url for the Jira API, if different from the base url, including the API version. Necessary when using scoped API tokens with Jira Cloud. For instance: https://api.atlassian.com/ex/jira/7c9c39d8-d07d-43bd-924b-a82397d47f45/rest/api/2/
 - The headers field can be used to add HTTP headers that will be added to the API requests.
 - `JIRA_EMAIL_SUFFIX`: Optional email suffix used for retrieving a specific Jira user in a company. For instance: @your-company.com. If not provided, the user entity profile email is used instead.
+- `incomingIssuesStatus`: Optional status name used for the incoming issues filter. Defaults to `New`. The `incoming-issues-status` entity annotation takes precedence over this value.
 - `JIRA_ANNOTATION_PREFIX`: Optional annotation prefix for retrieving a custom annotation. Default value is jira.com. If you want to configure the plugin to be compatible with [Roadie's Backstage Jira Plugin](https://roadie.io/backstage/plugins/jira/), use the following annotation prefix:
 
 ```yaml

@@ -30,6 +30,7 @@ export type ConfigInstance = {
   apiUrl?: string;
   userEmailSuffix?: string;
   defaultFilters?: Filter[];
+  incomingIssuesStatus?: string;
   useApiV3?: boolean;
   cacheTtl: number; // TTL in milliseconds
 };
@@ -41,6 +42,7 @@ const JIRA_CONFIG_HEADERS = 'headers';
 const JIRA_CONFIG_USER_EMAIL_SUFFIX = 'userEmailSuffix';
 const JIRA_CONFIG_ANNOTATION = 'annotationPrefix';
 const JIRA_FILTERS = 'defaultFilters';
+const JIRA_INCOMING_ISSUES_STATUS = 'incomingIssuesStatus';
 const JIRA_CONFIG_USE_API_V3 = 'useApiV3';
 const JIRA_CONFIG_CACHE_TTL = 'cacheTtl';
 
@@ -102,6 +104,9 @@ export class JiraConfig {
               shortName: filterConfig.getString('shortName'),
               query: filterConfig.getString('query'),
             })),
+          incomingIssuesStatus: inst.getOptionalString(
+            JIRA_INCOMING_ISSUES_STATUS,
+          ),
           useApiV3: inst.getOptionalBoolean(JIRA_CONFIG_USE_API_V3) ?? false,
           cacheTtl: getCacheTtl(inst),
         };
@@ -121,6 +126,9 @@ export class JiraConfig {
             shortName: filterConfig.getString('shortName'),
             query: filterConfig.getString('query'),
           })),
+        incomingIssuesStatus: jira.getOptionalString(
+          JIRA_INCOMING_ISSUES_STATUS,
+        ),
         useApiV3: jira.getOptionalBoolean(JIRA_CONFIG_USE_API_V3) ?? false,
         cacheTtl: getCacheTtl(jira),
       };
