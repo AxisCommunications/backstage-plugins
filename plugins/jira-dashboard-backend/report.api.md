@@ -23,6 +23,7 @@ export type ConfigInstance = {
   apiUrl?: string;
   userEmailSuffix?: string;
   defaultFilters?: Filter[];
+  incomingIssuesStatus?: string;
   useApiV3?: boolean;
   cacheTtl: number;
 };

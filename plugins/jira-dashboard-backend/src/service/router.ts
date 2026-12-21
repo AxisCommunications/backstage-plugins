@@ -158,7 +158,8 @@ export async function createRouter(
       let filters: Filter[] = [];
 
       const incomingStatus =
-        entity.metadata.annotations?.[incomingIssuesAnnotation];
+        entity.metadata.annotations?.[incomingIssuesAnnotation] ??
+        projects[0].instance.incomingIssuesStatus;
 
       filters = getDefaultFiltersForUser(
         projects[0].instance,

@@ -201,7 +201,7 @@ metadata:
 
 If you want to track specific components or filters for your entity, you can add the optional annotations `components` and `filters-ids`. You can specify an endless number of Jira components or filters. A separate Jira issues table will be displayed for each component or filter you specify.
 
-If your Jira project does not use "New" as status for incoming issues, you can specify which status to use through the `incoming-issues-status` annotation.
+If your Jira project does not use "New" as status for incoming issues, you can set `incomingIssuesStatus` for the Jira instance in `app-config.yaml`, or override it for a single entity through the `incoming-issues-status` annotation. The annotation takes precedence over the configured value.
 
 In case of multiple Jira instances being used, specify the instance by prefixing the `jira.com/project-key` with `instance-name/` (defaulting to `"default"`).
 
