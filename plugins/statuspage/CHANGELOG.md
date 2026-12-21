@@ -1,5 +1,11 @@
 # @axis-backstage/plugin-statuspage
 
+## 0.12.0
+
+### Minor Changes
+
+- eeee3f3: Migrate the Statuspage dashboard and entity card from Material UI to Backstage UI. Apps must load the Backstage UI stylesheet and use React 18 and React Router 6.30.2 or later in the 6.x series.
+
 ## 0.11.3
 
 ### Patch Changes
