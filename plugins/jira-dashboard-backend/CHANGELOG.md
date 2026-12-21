@@ -1,5 +1,11 @@
 # @axis-backstage/plugin-jira-dashboard-backend
 
+## 6.2.0
+
+### Minor Changes
+
+- c0a90b7: Added the `incomingIssuesStatus` configuration option so the status used for incoming issues can be set once per Jira instance in `app-config.yaml`. The `incoming-issues-status` entity annotation still takes precedence.
+
 ## 6.1.6
 
 ### Patch Changes
