@@ -8,6 +8,7 @@ import {
 import { ResponseError } from '@backstage/errors';
 import { Box, Text } from '@backstage/ui';
 import type { UseReadmeContentResult } from '../../hooks/useReadmeContent';
+import { stripHtmlComments } from './stripHtmlComments';
 
 export type ReadmeContentProps = UseReadmeContentResult;
 
@@ -45,7 +46,7 @@ export const ReadmeContent = ({
     return <ErrorPanel error={Error(content[1] ?? 'Unknown error')} />;
   }
   if (content[1].startsWith('text/markdown')) {
-    return <MarkdownContent content={content[0]} />;
+    return <MarkdownContent content={stripHtmlComments(content[0])} />;
   }
   // probably text/plain
   return (
